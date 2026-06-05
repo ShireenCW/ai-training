@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI in the Modern Workplace — Employee Training Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #1a1a2e;
+    --accent: #0f6e56;
+    --accent-light: #E1F5EE;
+    --accent-mid: #1D9E75;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --red: #A32D2D;
+    --red-light: #FCEBEB;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --coral-light: #FAECE7;
+    --coral: #993C1D;
+    --gray-100: #f8f8f6;
+    --gray-200: #eeecea;
+    --gray-600: #5F5E5A;
+    --text: #1a1a1a;
+    --text-muted: #5F5E5A;
+    --border: #D3D1C7;
+    --white: #ffffff;
+    --radius: 10px;
+    --shadow: 0 1px 4px rgba(0,0,0,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--gray-100);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--brand);
+    color: #fff;
+    padding: 56px 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(29,158,117,0.15);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(29,158,117,0.25);
+    color: #9FE1CB;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    max-width: 640px;
+  }
+  .hero p {
+    color: #B4B2A9;
+    max-width: 560px;
+    font-size: 15px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #B4B2A9;
+  }
+  .hero-meta-item .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-mid);
+    flex-shrink: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── NAV PILLS ── */
+  .module-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    overflow-x: auto;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .module-nav a {
+    display: inline-block;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .module-nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── MAIN CONTENT ── */
+  .content { padding: 40px 40px 80px; max-width: 900px; margin: 0 auto; }
+
+  /* ── MODULE SECTIONS ── */
+  .module {
+    margin-bottom: 56px;
+  }
+  .module-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .module-number {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .module-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--brand);
+  }
+  .module-header .module-time {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--gray-200);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ── SECTION TITLES ── */
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--brand);
+    margin: 28px 0 12px;
+  }
+
+  p { margin-bottom: 12px; color: var(--text); }
+
+  /* ── OBJECTIVES ── */
+  .objectives {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent-mid);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+  .objectives h3 { margin: 0 0 12px; color: var(--accent); }
+  .objectives ul { padding-left: 18px; }
+  .objectives li { margin-bottom: 6px; color: #085041; font-size: 14px; }
+
+  /* ── VIDEO CARD ── */
+  .video-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 16px 0;
+    display: flex;
+    align-items: stretch;
+    text-decoration: none;
+    color: var(--text);
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .video-card:hover {
+    border-color: var(--accent-mid);
+    box-shadow: 0 4px 16px rgba(29,158,117,0.12);
+  }
+  .video-thumb {
+    width: 120px;
+    flex-shrink: 0;
+    background: var(--brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+  }
+  .video-play {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .video-play svg { fill: #fff; width: 16px; height: 16px; margin-left: 2px; }
+  .video-duration {
+    color: #9FE1CB;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .video-info { padding: 14px 18px; flex: 1; }
+  .video-info .video-title { font-size: 14px; font-weight: 600; color: var(--brand); margin-bottom: 4px; }
+  .video-info .video-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 0; line-height: 1.5; }
+  .video-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+  }
+  .tag-watch { background: var(--blue-light); color: var(--blue); }
+  .tag-read { background: var(--purple-light); color: var(--purple); }
+  .tag-practice { background: var(--accent-light); color: var(--accent); }
+  .tag-caution { background: var(--amber-light); color: var(--amber); }
+
+  /* ── COMPARISON GRID ── */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 16px 0 24px;
+  }
+  .tool-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    transition: box-shadow 0.15s;
+  }
+  .tool-card:hover { box-shadow: var(--shadow); }
+  .tool-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .tool-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .tool-card ul { padding-left: 14px; }
+  .tool-card li { font-size: 12px; color: var(--text-muted); margin-bottom: 3px; }
+  .tool-card .best-for {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  /* ── PROMPT EXAMPLE BOX ── */
+  .prompt-example {
+    background: #1a1a2e;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 16px 0;
+    position: relative;
+  }
+  .prompt-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #9FE1CB;
+    margin-bottom: 10px;
+  }
+  .prompt-bad, .prompt-good {
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .prompt-bad {
+    background: rgba(163,45,45,0.2);
+    border-left: 3px solid #E24B4A;
+    color: #F7C1C1;
+  }
+  .prompt-bad::before { content: "✗  Poor: "; font-weight: 700; }
+  .prompt-good {
+    background: rgba(15,110,86,0.25);
+    border-left: 3px solid #1D9E75;
+    color: #9FE1CB;
+  }
+  .prompt-good::before { content: "✓  Better: "; font-weight: 700; }
+  .prompt-formula {
+    background: rgba(255,255,255,0.07);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-top: 10px;
+  }
+  .prompt-formula .formula-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #B4B2A9;
+    margin-bottom: 10px;
+  }
+  .formula-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .formula-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(29,158,117,0.3);
+    color: #9FE1CB;
+    padding: 2px 8px;
+    border-radius: 10px;
+    min-width: 64px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .formula-desc { font-size: 13px; color: #D3D1C7; }
+
+  /* ── WARNING BOX ── */
+  .warning-box {
+    background: var(--amber-light);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .warning-box strong { color: var(--amber); font-size: 13px; }
+  .warning-box p { color: #633806; font-size: 14px; margin-bottom: 0; }
+
+  .danger-box {
+    background: var(--red-light);
+    border-left: 3px solid var(--red);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .danger-box strong { color: var(--red); font-size: 13px; display: block; margin-bottom: 6px; }
+  .danger-box ul { padding-left: 16px; }
+  .danger-box li { color: #501313; font-size: 14px; margin-bottom: 4px; }
+
+  /* ── DEPT TABS ── */
+  .dept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .dept-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .dept-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--brand); display: flex; align-items: center; gap: 8px; }
+  .dept-card .dept-icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .dept-card ul { padding-left: 14px; margin-bottom: 10px; }
+  .dept-card li { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+  .prompt-snippet {
+    background: var(--gray-100);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--brand);
+    font-style: italic;
+    border-left: 2px solid var(--accent-mid);
+    line-height: 1.5;
+  }
+  .prompt-snippet::before { content: "Example prompt: "; font-weight: 700; font-style: normal; color: var(--accent); }
+
+  /* ── QUIZ SECTION ── */
+  .quiz-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+  .quiz-box h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .quiz-box p { font-size: 13px; color: var(--text-muted); }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--purple-light);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 20px 0;
+    border: 1px solid rgba(83,74,183,0.2);
+  }
+  .callout h4 { color: var(--purple); font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .callout p { color: #3C3489; font-size: 14px; margin-bottom: 0; }
+
+  /* ── RESOURCES ── */
+  .resource-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: border-color 0.15s;
+  }
+  .resource-link:hover { border-color: var(--accent-mid); }
+  .resource-link .rl-icon {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .resource-link .rl-label { font-weight: 600; font-size: 13px; }
+  .resource-link .rl-sub { font-size: 12px; color: var(--text-muted); }
+  .resource-link .rl-arrow { margin-left: auto; color: var(--text-muted); font-size: 16px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--brand);
+    color: #B4B2A9;
+    text-align: center;
+    padding: 28px;
+    font-size: 13px;
+  }
+  .footer strong { color: white; }
+
+  /* ── PRINT / LMS NOTES ── */
+  .lms-note {
+    background: #f0f7f4;
+    border: 1px dashed var(--accent-mid);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--accent);
+    margin: 8px 0 20px;
+  }
+  .lms-note strong { color: var(--accent); }
+
+  /* ── KNOWLEDGE CHECK ── */
+  .kc-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 10px;
+  }
+  .kc-q { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .kc-options { display: flex; flex-direction: column; gap: 6px; }
+  .kc-opt {
+    font-size: 13px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: background 0.1s;
+    user-select: none;
+  }
+  .kc-opt:hover { background: var(--gray-100); }
+  .kc-opt.correct { background: var(--accent-light); border-color: var(--accent-mid); color: #085041; font-weight: 600; }
+  .kc-opt.wrong { background: var(--red-light); border-color: var(--red); color: #501313; }
+  .kc-feedback { font-size: 13px; margin-top: 8px; padding: 8px 12px; border-radius: 6px; display: none; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Employee Training Programme</div>
+  <h1>AI in the Modern Workplace</h1>
+  <p>A practical, self-paced guide to understanding, choosing, and using AI tools responsibly and productively.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="dot"></span>6 Modules</div>
+    <div class="hero-meta-item"><span class="dot"></span>Approx. 90 minutes total</div>
+    <div class="hero-meta-item"><span class="dot"></span>Self-paced · LMS compatible</div>
+    <div class="hero-meta-item"><span class="dot"></span>Knowledge checks included</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="module-nav">
+  <a href="#module1">1 · Understanding AI</a>
+  <a href="#module2">2 · Choosing Tools</a>
+  <a href="#module3">3 · Responsible Use</a>
+  <a href="#module4">4 · Prompt Engineering</a>
+  <a href="#module5">5 · By Department</a>
+  <a href="#module6">6 · Future of Work</a>
+</nav>
+
+<!-- MAIN -->
+<div class="content">
+
+  <!-- LEARNING OBJECTIVES -->
+  <div class="objectives">
+    <h3>Course Learning Objectives</h3>
+    <ul>
+      <li>Understand how modern AI tools work and how they differ from traditional software</li>
+      <li>Select the right AI tool for different workplace tasks</li>
+      <li>Use AI safely, responsibly, and within company guidelines</li>
+      <li>Write effective prompts that produce high-quality outputs</li>
+      <li>Apply AI tools to your specific job function to improve productivity</li>
+      <li>Identify the limitations and risks of AI-generated content</li>
+    </ul>
+  </div>
+
+  <div class="lms-note">
+    <strong>📋 LMS Guidance:</strong> Each module contains video resources (external links open in a new tab), reading summaries, worked examples, and a knowledge check. Estimated completion time is shown on each module header.
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- MODULE 1 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="module" id="module1">
+    <div class="module-header">
+      <div class="module-number">1</div>
+      <h2>Understanding Modern AI</h2>
+      <span class="module-time">⏱ ~15 min</span>
+    </div>
+
+    <h3>What Has Changed?</h3>
+    <p>Traditional software executes rules you program into it. Modern AI learns patterns from vast amounts of data and generates contextually relevant responses. This shift is significant: instead of searching for information, you can now have a conversation with an AI that understands your specific question.</p>
+
+    <table style="width:100%; border-collapse:collapse; margin: 16px 0; font-size:13px;">
+      <thead>
+        <tr style="background:var(--brand); color:white;">
+          <th style="padding:10px 14px; text-align:left; border-radius:6px 0 0 0;">Traditional Software</th>
+          <th style="padding:10px 14px; text-align:left; border-radius:0 6px 0 0;">Modern AI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:var(--white);">
+          <td style="padding:10px 14px; border-bottom:1px solid var(--border);">Search: you look up keywords</td>
+          <td style="padding:10px 14px; border-bottom:1px solid var(--border);">Ask: you get a generated, contextual answer</td>
+        </tr>
+        <tr style="background:var(--gray-100);">
+          <td style="padding:10px 14px; border-bottom:1px solid var(--border);">Excel: you create formulas manually</td>
+          <td style="padding:10px 14px; border-bottom:1px solid var(--border);">AI: you describe what you want, it writes the formula</td>
+        </tr>
+        <tr style="background:var(--white);">
+          <td style="padding:10px 14px;">Writing: you draft from scratch</td>
+          <td style="padding:10px 14px;">AI: you describe the audience and goal, it drafts for you</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Will AI Replace My Job?</h3>
+    <p>AI replaces <strong>tasks</strong>, not entire jobs. The roles most at risk are those where someone refuses to learn how to use AI alongside employees who do. Think of AI as a highly capable assistant that works at your direction — it doesn't replace your judgement, your relationships, or your accountability.</p>
+
+    <div class="callout">
+      <h4>Key Insight</h4>
+      <p>Employees who know how to use AI effectively will complete many tasks 2–5× faster than those who don't. This training is about giving you that advantage.</p>
+    </div>
+
+    <h3>🎬 Watch: Introduction to AI in the Workplace</h3>
+    <p style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">Start with this clear, non-technical overview — ideal for all employees regardless of technical background.</p>
+
+    <a href="https://www.youtube.com/watch?v=L6nq_YfYv74" target="_blank" class="video-card">
+      <div class="video-thumb">
+        <div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <span class="video-duration">~10 min</span>
+      </div>
+      <div class="video-info">
+        <div class="video-tag tag-watch">Watch</div>
+        <div class="video-title">How to Use ChatGPT at Work</div>
+        <div class="video-desc">Covers key workplace use cases and how AI fits into everyday tasks. Great starting point for all employees. (YouTube)</div>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=KS-5pHH7gI8" target="_blank" class="video-card">
+      <div class="video-thumb" style="background:#1a3a5c;">
+        <div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <span class="video-duration">~12 min</span>
+      </div>
+      <div class="video-info">
+        <div class="video-tag tag-watch">Watch</div>
+        <div class="video-title">17 ChatGPT Tips and Tricks for Beginners</div>
+        <div class="video-desc">Practical productivity hacks applicable to most AI tools, not just ChatGPT. Good follow-up watch. (YouTube)</div>
+      </div>
+    </a>
+
+    <h3>✅ Module 1 Knowledge Check</h3>
+    <div class="kc-item">
+      <div class="kc-q">1. What is the main difference between traditional software and modern AI?</div>
+      <div class="kc-options">
+        <div class="kc-opt" onclick="answer(this, false, 'Traditional software is indeed faster for specific tasks, but that\'s not the key difference.')">Traditional software is faster</div>
+        <div class="kc-opt" onclick="answer(this, true, 'Correct! Traditional software follows fixed rules; AI learns patterns from data and generates contextual responses.')">AI learns patterns and generates context-aware responses; traditional software follows fixed rules</div>
+        <div class="kc-opt" onclick="answer(this, false, 'AI does not require internet for all tasks — many tools work offline or via API.')">AI always requires an internet connection</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- MODULE 2 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="module" id="module2">
+    <div class="module-header">
+      <div class="module-number">2</div>
+      <h2>Choosing the Right AI Tool</h2>
+      <span class="module-time">⏱ ~20 min</span>
+    </div>
+
+    <p>Different AI tools are optimised for different tasks. Using the wrong tool is like using a screwdriver as a hammer — it might work, but there's a better way. Here's a practical overview of the four most common tools in the workplace.</p>
+
+    <div class="tool-grid">
+      <div class="tool-card">
+        <div class="tool-icon" style="background:#e8f4e8; color:#1a6b1a;">GP</div>
+        <h4>ChatGPT</h4>
+        <div class="best-for">Best for</div>
+        <ul>
+          <li>Business writing & proposals</li>
+          <li>Brainstorming ideas</li>
+          <li>Research summaries</li>
+          <li>Meeting notes & SOPs</li>
+          <li>Interview questions</li>
+        </ul>
+      </div>
+      <div class="tool-card" style="border-top: 2px solid var(--accent-mid);">
+        <div class="tool-icon" style="background:var(--accent-light); color:var(--accent);">Cl</div>
+        <h4>Claude</h4>
+        <div class="best-for">Best for</div>
+        <ul>
+          <li>Long document analysis</li>
+          <li>Contract & policy review</li>
+          <li>Technical documentation</li>
+          <li>Coding support</li>
+          <li>Nuanced, detailed analysis</li>
+        </ul>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon" style="background:#e6f0fb; color:#185FA5;">Co</div>
+        <h4>Microsoft Copilot</h4>
+        <div class="best-for">Best for</div>
+        <ul>
+          <li>Microsoft 365 integration</li>
+          <li>PowerPoint from notes</li>
+          <li>Excel data analysis</li>
+          <li>Outlook email summaries</li>
+          <li>Teams meeting recaps</li>
+        </ul>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon" style="background:#fff3e0; color:#e65100;">Ge</div>
+        <h4>Gemini</h4>
+        <div class="best-for">Best for</div>
+        <ul>
+          <li>Google Workspace users</li>
+          <li>Google Sheets analysis</li>
+          <li>Content & research</li>
+          <li>Gmail drafting</li>
+          <li>Google Docs integration</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>🎬 Watch: Tool Deep-Dives</h3>
+
+    <a href="https://www.youtube.com/watch?v=Q07rFZtc2Ao" target="_blank" class="video-card">
+      <div class="video-thumb" style="background:#1a3a1a;">
+        <div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <span class="video-duration">~8 min</span>
+      </div>
+      <div class="video-info">
+        <div class="video-tag tag-watch">Watch</div>
+        <div class="video-title">Top 8 ChatGPT Productivity Tips for Work</div>
+        <div class="video-desc">Practical, quick wins for using ChatGPT on everyday work tasks. Applicable to most roles. (YouTube)</div>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=18Z_29iEe0s" target="_blank" class="video-card">
+      <div class="video-thumb" style="background:#0c2a50;">
+        <div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <span class="video-duration">~15 min</span>
+      </div>
+      <div class="video-info">
+        <div class="video-tag tag-watch">Watch</div>
+        <div class="video-title">Introduction to Microsoft Copilot</div>
+        <div class="video-desc">Explains what Copilot is, how it differs from ChatGPT, and how to build effective prompts within Microsoft 365. (YouTube)</div>
+      </div>
+    </a>
+
+    <h3>✅ Module 2 Knowledge Check</h3>
+    <div class="kc-item">
+      <div class="kc-q">2. A colleague needs to review a 50-page supplier contract and identify key risk clauses. Which tool is most appropriate?</div>
+      <div class="kc-options">
+        <div class="kc-opt" onclick="answer(this, false, 'ChatGPT is great for writing and brainstorming, but Claude is specifically strong with long documents and detailed legal analysis.')">ChatGPT — it\'s the most well-known tool</div>
+        <div class="kc-opt" onclick="answer(this, true, 'Correct! Claude is optimised for long document analysis, contract review, and nuanced, detailed outputs.')">Claude — it is optimised for long documents and detailed analysis</div>
+        <div class="kc-opt" onclick="answer(this, false, 'Microsoft Copilot integrates well with Office tools but is not the best choice for in-depth contract analysis.')">Microsoft Copilot — it works with Office files</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- MODULE 3 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="module" id="module3">
+    <div class="module-header">
+      <div class="module-number">3</div>
+      <h2>Responsible AI Usage</h2>
+      <span class="module-time">⏱ ~15 min</span>
+    </div>
+
+    <p>Using AI responsibly protects the company, our clients, and you personally. This module covers two critical areas: data privacy and AI accuracy.</p>
+
+    <h3>Data Privacy — What Never to Upload</h3>
+    <p>When you type or upload content into an AI tool, that content may be stored or used to train future models. Treat AI tools like a public forum — never share anything you wouldn't want outside the company.</p>
+
+    <div class="danger-box">
+      <strong>🚫 Never share the following with external AI tools:</strong>
+      <ul>
+        <li>Customer databases or personal data (names, emails, IDs)</li>
+        <li>Employee personal information or payroll data</li>
+        <li>Financial records, bank details, or passwords</li>
+        <li>Confidential contracts or commercially sensitive agreements</li>
+        <li>Source code (without explicit IT/management approval)</li>
+        <li>Proprietary business information or trade secrets</li>
+      </ul>
+    </div>
+
+    <div class="warning-box">
+      <strong>⚠️ Company Policy Reminder</strong>
+      <p>Always check with your line manager or IT department before uploading any company documents to an AI tool. When in doubt — leave it out.</p>
+    </div>
+
+    <h3>AI Hallucinations — When AI Makes Things Up</h3>
+    <p>AI tools can generate information that sounds completely plausible but is factually wrong. This is called a "hallucination" — the AI is not lying, it is pattern-matching in a way that produces incorrect results. This is especially common with statistics, legal specifics, and technical details.</p>
+
+    <div class="callout">
+      <h4>The Golden Rule: Trust but Verify</h4>
+      <p>Never publish, send to a client, or make a decision based solely on AI-generated content without first checking key facts. Treat AI output as a first draft, not a final answer.</p>
+    </div>
+
+    <a href="https://www.youtube.com/watch?v=RUSbumBu7Ks" target="_blank" class="video-card">
+      <div class="video-thumb" style="background:#3a1a1a;">
+        <div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <span class="video-duration">~6 min</span>
+      </div>
+      <div class="video-info">
+        <div class="video-tag tag-caution">Important</div>
+        <div class="video-title">AI Hallucinations Explained in Plain English</div>
+        <div class="video-desc">A clear, jargon-free explanation of why AI sometimes generates incorrect information — and how to protect yourself. (YouTube)</div>
+      </div>
+    </a>
+
+    <h3>Always Verify These Types of AI Output:</h3>
+    <table style="width:100%; border-collapse:collapse; margin: 12px 0; font-size:13px;">
+      <thead>
+        <tr style="background:var(--brand); color:white;">
+          <th style="padding:10px 14px; text-align:left;">Output Type</th>
+          <th style="padding:10px 14px; text-align:left;">Verification Method</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:var(--white);"><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Statistics and data</td><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Cross-check with the original source</td></tr>
+        <tr style="background:var(--gray-100);"><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Legal information</td><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Confirm with legal counsel or official documentation</td></tr>
+        <tr style="background:var(--white);"><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Financial figures</td><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Check against authoritative financial reports</td></tr>
+        <tr style="background:var(--gray-100);"><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Technical recommendations</td><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Review with subject matter expert</td></tr>
+        <tr style="background:var(--white);"><td style="padding:9px 14px;">Customer-facing content</td><td style="padding:9px 14px;">Always have a human review before sending</td></tr>
+      </tbody>
+    </table>
+
+    <h3>✅ Module 3 Knowledge Check</h3>
+    <div class="kc-item">
+      <div class="kc-q">3. An AI tool gives you a statistic for a client presentation. What should you do?</div>
+      <div class="kc-options">
+        <div class="kc-opt" onclick="answer(this, false, 'AI can sound very confident even when wrong. Never use AI statistics without verification.')">Use it — the AI sounded very confident</div>
+        <div class="kc-opt" onclick="answer(this, true, 'Correct! Always verify statistics, legal data, and financial information against the original source before use.')">Verify it against the original source before including it</div>
+        <div class="kc-opt" onclick="answer(this, false, 'Asking the AI again may produce a different answer — not necessarily the right one. Always check an authoritative source.')">Ask the AI again to double-check</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- MODULE 4 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="module" id="module4">
+    <div class="module-header">
+      <div class="module-number">4</div>
+      <h2>Prompt Engineering</h2>
+      <span class="module-time">⏱ ~15 min</span>
+    </div>
+
+    <p>A prompt is the instruction you give an AI tool. The quality of your output is directly determined by the quality of your input. Learning to write clear, structured prompts is the single most impactful skill for getting value from AI.</p>
+
+    <h3>Poor Prompt vs. Better Prompt</h3>
+
+    <div class="prompt-example">
+      <div class="prompt-bad">"Write a proposal."</div>
+      <div class="prompt-good">"You are an ERP Sales Consultant. Create a proposal for a mid-sized manufacturing company seeking to replace manual inventory management. Include: business challenges, proposed solution, expected benefits, implementation timeline, and estimated ROI. Use a professional tone."</div>
+    </div>
+
+    <h3>The Professional Prompt Formula</h3>
+    <p>Use this four-part structure for any work-related AI task:</p>
+
+    <div class="prompt-example">
+      <div class="prompt-label">The RCOF Formula</div>
+      <div class="prompt-formula">
+        <div class="formula-title">Build every prompt with these four elements</div>
+        <div class="formula-item">
+          <span class="formula-tag">Role</span>
+          <span class="formula-desc">Tell the AI what expert to act as — "Act as an HR Director" or "You are a financial analyst"</span>
+        </div>
+        <div class="formula-item">
+          <span class="formula-tag">Context</span>
+          <span class="formula-desc">Describe the situation — company size, industry, the problem you're solving</span>
+        </div>
+        <div class="formula-item">
+          <span class="formula-tag">Output</span>
+          <span class="formula-desc">Specify what you want — "Create a 5-point summary", "Draft a 300-word email", "List 10 ideas"</span>
+        </div>
+        <div class="formula-item">
+          <span class="formula-tag">Format</span>
+          <span class="formula-desc">Define structure — bullet points, headings, table, executive summary, formal tone</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>🎬 Watch: Prompt Engineering in Practice</h3>
+
+    <a href="https://www.youtube.com/watch?v=0jZmOpF9bjw" target="_blank" class="video-card">
+      <div class="video-thumb" style="background:#2a1a3a;">
+        <div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <span class="video-duration">~14 min</span>
+      </div>
+      <div class="video-info">
+        <div class="video-tag tag-practice">Practice</div>
+        <div class="video-title">Prompt Engineering for Beginners (2024)</div>
+        <div class="video-desc">A practical walkthrough of how to structure prompts for better results. Beginner-friendly with real examples. (YouTube)</div>
+      </div>
+    </a>
+
+    <h3>Worked Examples by Role</h3>
+
+    <div style="background:var(--white); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin:16px 0;">
+      <table style="width:100%; border-collapse:collapse; font-size:13px;">
+        <thead>
+          <tr style="background:var(--gray-100);">
+            <th style="padding:10px 14px; text-align:left; color:var(--brand);">Role</th>
+            <th style="padding:10px 14px; text-align:left; color:var(--brand);">Task</th>
+            <th style="padding:10px 14px; text-align:left; color:var(--brand);">Example Prompt Starter</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:10px 14px; border-top:1px solid var(--border);">HR Manager</td><td style="padding:10px 14px; border-top:1px solid var(--border);">Job description</td><td style="padding:10px 14px; border-top:1px solid var(--border); color:var(--accent);">"Act as an HR Director. Write a job description for a [role] at a [industry] SME. Include responsibilities, requirements, and a concise company intro."</td></tr>
+          <tr style="background:var(--gray-100);"><td style="padding:10px 14px;">Sales</td><td style="padding:10px 14px;">Prospect email</td><td style="padding:10px 14px; color:var(--accent);">"Act as a B2B Sales Consultant. Draft a cold outreach email to a [industry] Operations Manager introducing our [product/service]. Keep it under 150 words."</td></tr>
+          <tr><td style="padding:10px 14px; border-top:1px solid var(--border);">Finance</td><td style="padding:10px 14px; border-top:1px solid var(--border);">Report summary</td><td style="padding:10px 14px; border-top:1px solid var(--border); color:var(--accent);">"Act as a Finance Manager. Review the P&amp;L summary below and provide: key trends, risks, and 3 recommendations. Use bullet points."</td></tr>
+          <tr style="background:var(--gray-100);"><td style="padding:10px 14px;">Marketing</td><td style="padding:10px 14px;">Content calendar</td><td style="padding:10px 14px; color:var(--accent);">"Create a 4-week LinkedIn content calendar for a [industry] company. Target audience: [title]. Include post topics, formats, and posting frequency."</td></tr>
+          <tr><td style="padding:10px 14px; border-top:1px solid var(--border);">Operations</td><td style="padding:10px 14px; border-top:1px solid var(--border);">SOP draft</td><td style="padding:10px 14px; border-top:1px solid var(--border); color:var(--accent);">"Act as a Process Improvement Consultant. Write a standard operating procedure for [task] at a [industry] company. Use numbered steps and include key checkpoints."</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>✅ Module 4 Knowledge Check</h3>
+    <div class="kc-item">
+      <div class="kc-q">4. Which element of the RCOF formula tells the AI what kind of expert to behave as?</div>
+      <div class="kc-options">
+        <div class="kc-opt" onclick="answer(this, false, 'Context describes the situation — the company, industry, or problem. Not the expert persona.')">Context</div>
+        <div class="kc-opt" onclick="answer(this, true, 'Correct! "Role" sets the AI\'s expert persona, e.g. "Act as an HR Director".')">Role</div>
+        <div class="kc-opt" onclick="answer(this, false, 'Format defines the structure of the output (bullet points, tables, summaries), not the expert persona.')">Format</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- MODULE 5 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="module" id="module5">
+    <div class="module-header">
+      <div class="module-number">5</div>
+      <h2>AI by Department</h2>
+      <span class="module-time">⏱ ~15 min</span>
+    </div>
+
+    <p>This module shows you how AI applies directly to your role. Click on your department below to see practical use cases and example prompts.</p>
+
+    <div class="dept-grid">
+
+      <div class="dept-card">
+        <h4><div class="dept-icon" style="background:var(--blue-light); color:var(--blue);">💼</div> Sales & BD</h4>
+        <ul>
+          <li>Generate customer proposals</li>
+          <li>Write prospecting emails</li>
+          <li>Prepare meeting briefs</li>
+          <li>Build ROI calculators</li>
+          <li>Create discovery questions</li>
+        </ul>
+        <div class="prompt-snippet">Act as a Manufacturing ERP Consultant. Prepare a proposal outline for a plastics manufacturer struggling with inventory visibility.</div>
+      </div>
+
+      <div class="dept-card">
+        <h4><div class="dept-icon" style="background:#fce4ec; color:#c62828;">📣</div> Marketing</h4>
+        <ul>
+          <li>Content calendars</li>
+          <li>Campaign ideation</li>
+          <li>Social media posts</li>
+          <li>Newsletter drafts</li>
+          <li>Event concept development</li>
+        </ul>
+        <div class="prompt-snippet">Generate a 3-month content calendar targeting manufacturing CEOs interested in digital transformation.</div>
+      </div>
+
+      <div class="dept-card">
+        <h4><div class="dept-icon" style="background:var(--accent-light); color:var(--accent);">👥</div> Human Resources</h4>
+        <ul>
+          <li>Job descriptions</li>
+          <li>Interview questions</li>
+          <li>Training materials</li>
+          <li>Employee communications</li>
+          <li>Survey analysis</li>
+        </ul>
+        <div class="prompt-snippet">Analyse the attached employee survey and identify the top three engagement concerns, with recommended actions.</div>
+      </div>
+
+      <div class="dept-card">
+        <h4><div class="dept-icon" style="background:var(--amber-light); color:var(--amber);">📊</div> Finance</h4>
+        <ul>
+          <li>P&L analysis</li>
+          <li>Variance explanations</li>
+          <li>Management summaries</li>
+          <li>Budget assumption narratives</li>
+          <li>Financial commentary</li>
+        </ul>
+        <div class="prompt-snippet">Review this monthly P&L and provide a summary of key trends, risks, and three recommendations for management.</div>
+      </div>
+
+      <div class="dept-card">
+        <h4><div class="dept-icon" style="background:var(--purple-light); color:var(--purple);">💻</div> Software Dev</h4>
+        <ul>
+          <li>Code generation & review</li>
+          <li>Bug identification</li>
+          <li>API documentation</li>
+          <li>Test case writing</li>
+          <li>Legacy code explanation</li>
+        </ul>
+        <div class="prompt-snippet">Review the following Python script and identify performance issues, security risks, and refactoring opportunities.</div>
+      </div>
+
+      <div class="dept-card">
+        <h4><div class="dept-icon" style="background:var(--coral-light); color:var(--coral);">⚙️</div> ERP Consultants</h4>
+        <ul>
+          <li>Functional specifications</li>
+          <li>Business process docs</li>
+          <li>Training manuals</li>
+          <li>Workshop questions</li>
+          <li>UAT scenarios</li>
+        </ul>
+        <div class="prompt-snippet">Create UAT test cases for an ERP procurement workflow: purchase requisition → approval → PO → goods receipt.</div>
+      </div>
+
+    </div>
+
+    <h3>🎬 Watch: AI for Business Productivity</h3>
+    <a href="https://www.youtube.com/watch?v=QwtEajzgjWY" target="_blank" class="video-card">
+      <div class="video-thumb" style="background:#2a2a1a;">
+        <div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <span class="video-duration">~20 min</span>
+      </div>
+      <div class="video-info">
+        <div class="video-tag tag-watch">Watch</div>
+        <div class="video-title">Mastering ChatGPT: Advanced Techniques for Workplace Communication</div>
+        <div class="video-desc">Practical advanced techniques for using AI in professional communication and productivity workflows across functions. (YouTube)</div>
+      </div>
+    </a>
+
+    <h3>✅ Module 5 Knowledge Check</h3>
+    <div class="kc-item">
+      <div class="kc-q">5. You need to draft 10 interview questions for a Senior Finance Manager role. Which approach gives the best result?</div>
+      <div class="kc-options">
+        <div class="kc-opt" onclick="answer(this, false, 'This is too vague. The AI needs role, context, and output format to produce quality interview questions.')">Type: "Give me interview questions"</div>
+        <div class="kc-opt" onclick="answer(this, true, 'Correct! Providing the role, the job context, the required number, and the format gives the AI everything it needs.')">Type: "Act as an HR Director. Write 10 competency-based interview questions for a Senior Finance Manager role at a 50-person technology company. Include both technical and behavioural questions."</div>
+        <div class="kc-opt" onclick="answer(this, false, 'Searching online is valid but slower — a well-structured AI prompt will produce tailored, contextual results faster.')">Search Google for "finance interview questions"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- MODULE 6 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="module" id="module6">
+    <div class="module-header">
+      <div class="module-number">6</div>
+      <h2>The Future of Work with AI</h2>
+      <span class="module-time">⏱ ~10 min</span>
+    </div>
+
+    <p>AI is not a temporary trend — it is a fundamental shift in how work gets done. Understanding where this is heading helps you build the right skills today.</p>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin: 16px 0;">
+      <div style="background:var(--accent-light); border-radius:var(--radius); padding:20px;">
+        <div style="font-size:28px; font-weight:700; color:var(--accent); margin-bottom:6px;">2–5×</div>
+        <div style="font-size:13px; color:#085041;">faster task completion for employees who use AI effectively</div>
+      </div>
+      <div style="background:var(--blue-light); border-radius:var(--radius); padding:20px;">
+        <div style="font-size:28px; font-weight:700; color:var(--blue); margin-bottom:6px;">82%</div>
+        <div style="font-size:13px; color:#042C53;">of companies using AI training report higher employee knowledge retention</div>
+      </div>
+    </div>
+
+    <h3>Skills That Will Matter More, Not Less</h3>
+    <table style="width:100%; border-collapse:collapse; margin: 12px 0; font-size:13px;">
+      <thead>
+        <tr style="background:var(--brand); color:white;">
+          <th style="padding:10px 14px; text-align:left;">Human Skill</th>
+          <th style="padding:10px 14px; text-align:left;">Why AI Makes This More Valuable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:var(--white);"><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Critical thinking</td><td style="padding:9px 14px; border-bottom:1px solid var(--border);">AI generates content; humans must evaluate its accuracy and relevance</td></tr>
+        <tr style="background:var(--gray-100);"><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Client relationships</td><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Trust, empathy, and nuance in relationships remain uniquely human</td></tr>
+        <tr style="background:var(--white);"><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Accountability & judgement</td><td style="padding:9px 14px; border-bottom:1px solid var(--border);">AI provides options; humans make the final decision and own the outcome</td></tr>
+        <tr style="background:var(--gray-100);"><td style="padding:9px 14px; border-bottom:1px solid var(--border);">Prompt engineering</td><td style="padding:9px 14px; border-bottom:1px solid var(--border);">The better your prompts, the better your outputs — a genuine competitive skill</td></tr>
+        <tr style="background:var(--white);"><td style="padding:9px 14px;">Business problem solving</td><td style="padding:9px 14px;">Understanding the right questions to ask is more valuable than ever</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <h4>The Bottom Line</h4>
+      <p>AI generates content. Humans provide judgement, context, accountability, and relationships. The future belongs to employees who know how to work <em>with</em> AI — not against it. This training is your starting point.</p>
+    </div>
+
+    <h3>📚 Continue Learning — Free Resources</h3>
+
+    <a href="https://www.youtube.com/@Microsoft.Copilot" target="_blank" class="resource-link">
+      <div class="rl-icon" style="background:var(--blue-light); color:var(--blue);">▶</div>
+      <div>
+        <div class="rl-label">Microsoft Copilot Official YouTube Channel</div>
+        <div class="rl-sub">Free tutorials, tips, and feature walkthroughs from Microsoft</div>
+      </div>
+      <span class="rl-arrow">→</span>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=2CGaWNs_JiA" target="_blank" class="resource-link">
+      <div class="rl-icon" style="background:#e8f4e8; color:#1a6b1a;">▶</div>
+      <div>
+        <div class="rl-label">Top 12 ChatGPT Productivity Tips for Work (2024)</div>
+        <div class="rl-sub">Advanced productivity techniques across multiple workplace scenarios</div>
+      </div>
+      <span class="rl-arrow">→</span>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=5i2Hn8OG94o" target="_blank" class="resource-link">
+      <div class="rl-icon" style="background:var(--purple-light); color:var(--purple);">▶</div>
+      <div>
+        <div class="rl-label">Prompt Engineering Full Course (YouTube — Free)</div>
+        <div class="rl-sub">Comprehensive beginner-to-intermediate prompt engineering training</div>
+      </div>
+      <span class="rl-arrow">→</span>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=xaEgbDa1KSI" target="_blank" class="resource-link">
+      <div class="rl-icon" style="background:var(--amber-light); color:var(--amber);">▶</div>
+      <div>
+        <div class="rl-label">AI Hallucination — Simply Explained</div>
+        <div class="rl-sub">Short refresher video on AI accuracy risks — bookmark for new starters</div>
+      </div>
+      <span class="rl-arrow">→</span>
+    </a>
+
+    <h3>✅ Final Knowledge Check</h3>
+    <div class="kc-item">
+      <div class="kc-q">6. Which of the following best describes the role of humans as AI becomes more prevalent in the workplace?</div>
+      <div class="kc-options">
+        <div class="kc-opt" onclick="answer(this, false, 'AI can assist with many data and research tasks — the goal is not to avoid AI but to partner with it effectively.')">Avoid AI to protect human jobs</div>
+        <div class="kc-opt" onclick="answer(this, false, 'AI generates content, but accuracy, relevance, and accountability require ongoing human review.')">Accept all AI outputs without review to save time</div>
+        <div class="kc-opt" onclick="answer(this, true, 'Correct! Humans provide judgement, accountability, relationships, and context — AI provides scale and speed. Together they are most effective.')">Use AI for speed and scale while applying human judgement, context, and accountability to the output</div>
+      </div>
+    </div>
+
+  </div>
+  <!-- END MODULE 6 -->
+
+  <!-- COMPLETION BANNER -->
+  <div style="background:var(--brand); border-radius:var(--radius); padding:32px; text-align:center; margin-top:20px;">
+    <div style="font-size:32px; margin-bottom:12px;">🎓</div>
+    <div style="color:white; font-size:20px; font-weight:700; margin-bottom:8px;">Course Complete</div>
+    <div style="color:#B4B2A9; font-size:14px; max-width:480px; margin:0 auto;">You've completed the AI in the Modern Workplace training. Continue practising the skills from this course — the more you use AI in your daily work, the more effective you will become.</div>
+  </div>
+
+</div>
+<!-- END CONTENT -->
+
+<div class="footer">
+  <strong>AI in the Modern Workplace</strong> · Employee Training Programme<br>
+  <span style="font-size:12px;">For internal use only · Review annually · Contact HR for accessibility accommodations</span>
+</div>
+
+<script>
+function answer(el, correct, feedback) {
+  const parent = el.closest('.kc-item');
+  const opts = parent.querySelectorAll('.kc-opt');
+  opts.forEach(o => {
+    o.onclick = null;
+    o.style.cursor = 'default';
+  });
+  el.classList.add(correct ? 'correct' : 'wrong');
+
+  let fb = parent.querySelector('.kc-feedback');
+  if (!fb) {
+    fb = document.createElement('div');
+    fb.className = 'kc-feedback';
+    parent.appendChild(fb);
+  }
+  fb.style.display = 'block';
+  fb.style.background = correct ? 'var(--accent-light)' : 'var(--red-light)';
+  fb.style.color = correct ? '#085041' : '#501313';
+  fb.style.padding = '8px 12px';
+  fb.style.borderRadius = '6px';
+  fb.style.fontSize = '13px';
+  fb.textContent = (correct ? '✓ ' : '✗ ') + feedback;
+}
+</script>
+
+</body>
+</html>
